@@ -50,8 +50,6 @@ public class MultiverseCore extends MultiverseModule {
     @Inject
     private Provider<DestinationsProvider> destinationsProviderProvider;
     @Inject
-    private Provider<BstatsMetricsConfigurator> metricsConfiguratorProvider;
-    @Inject
     private Provider<MVEconomist> economistProvider;
 
     /**
@@ -110,7 +108,6 @@ public class MultiverseCore extends MultiverseModule {
             registerDynamicListeners(CoreListener.class);
             registerCommands(CoreCommand.class);
             registerDestinations();
-            setupMetrics();
             loadPlaceholderApiIntegration();
             loadApiService();
             saveAllConfigs();
@@ -172,22 +169,6 @@ public class MultiverseCore extends MultiverseModule {
     }
 
     /**
-     * Setup bstats Metrics.
-     */
-    private void setupMetrics() {
-        if (TestingMode.isDisabled()) {
-            // Load metrics
-            Try.of(() -> metricsConfiguratorProvider.get())
-                    .onFailure(e -> {
-                        Logging.severe("Failed to setup metrics");
-                        e.printStackTrace();
-                    });
-        } else {
-            Logging.info("Metrics are disabled in testing mode.");
-        }
-    }
-
-    /**
      * Setup placeholder api hook
      */
     private void loadPlaceholderApiIntegration() {
@@ -233,11 +214,6 @@ public class MultiverseCore extends MultiverseModule {
     private void logEnableMessage() {
         Logging.config("\u001B[32mVersion %s (API v%s) Enabled - By %s\u001B[0m",
                 this.getDescription().getVersion(), getVersionAsNumber(), StringFormatter.joinAnd(getDescription().getAuthors()));
-
-        if (configProvider.get().isShowingDonateMessage()) {
-            Logging.config("\u001B[32mLoving Multiverse-Core? Please consider supporting the project with a " +
-                    "small donation: https://github.com/sponsors/Multiverse\u001B[0m");
-        }
     }
 
     /**

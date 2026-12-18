@@ -53,7 +53,6 @@ class ConfigTest : TestWithMockBukkit() {
         assertEquals(false, config.isUsingCustomPortalSearch)
         assertEquals(128, config.customPortalSearchRadius)
         assertEquals(true, config.isAutoPurgeEntities)
-        assertEquals(false, config.isShowingDonateMessage)
         assertEquals(false, config.applyRespawnRadius)
     }
 

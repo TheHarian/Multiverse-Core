@@ -684,14 +684,6 @@ final class CoreConfigNodes {
             .onLoadAndChange((oldValue, newValue) -> Logging.setShowingConfig(!newValue))
             .build());
 
-    final ConfigNode<Boolean> showDonationMessage = node(ConfigNode.builder("misc.show-donation-message", Boolean.class)
-            .comment("")
-            .comment("If you don't want to donate, you can set this to false and Multiverse will stop nagging you.")
-            .comment("But if you want to donate, here is our Github Sponsors page: https://github.com/sponsors/Multiverse")
-            .defaultValue(true)
-            .name("show-donation-message")
-            .build());
-
     final ConfigNode<Double> version = node(ConfigNode.builder("version", Double.class)
             .comment("")
             .comment("")

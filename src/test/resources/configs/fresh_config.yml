@@ -67,6 +67,5 @@ misc:
   global-debug: 0
   debug-permissions: false
   silent-start: false
-  show-donation-message: true
 
 version: 5.3

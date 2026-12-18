@@ -57,9 +57,6 @@ dependencies {
         exclude group: 'junit', module: 'junit'
     }
     shadowed 'de.themoep.idconverter:mappings:1.2-SNAPSHOT'
-    shadowed('org.bstats:bstats-bukkit:3.2.1') {
-        exclude group: 'org.bukkit', module: 'bukkit'
-    }
     shadowed 'net.minidev:json-smart:2.6.0'
     shadowed 'org.jetbrains:annotations:26.1.0'
     shadowed 'io.papermc:paperlib:1.0.8'
@@ -88,7 +85,6 @@ shadowJar {
     relocate 'com.dumptruckman.minecraft.util.DebugLog', 'org.mvplugins.multiverse.core.utils.DebugFileLogger'
     relocate 'de.themoep.idconverter', 'org.mvplugins.multiverse.external.idconverter'
     relocate 'io.github.townyadvanced.commentedconfiguration', 'org.mvplugins.multiverse.external.commentedconfiguration'
-    relocate 'org.bstats', 'org.mvplugins.multiverse.external.bstats'
     relocate 'com.sun', 'org.mvplugins.multiverse.external.sun'
     relocate 'net.minidev', 'org.mvplugins.multiverse.external.minidev'
     relocate 'org.objectweb', 'org.mvplugins.multiverse.external.objectweb'

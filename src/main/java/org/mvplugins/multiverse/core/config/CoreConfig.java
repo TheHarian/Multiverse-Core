@@ -71,9 +71,6 @@ public final class CoreConfig {
                                 .addAction(IntegerMigratorAction.of("portal.custom-portal-search-radius"))
                                 .addAction(MoveMigratorAction.of("multiverse-configuration.autopurge", "world.auto-purge-entities"))
                                 .addAction(BooleanMigratorAction.of("world.auto-purge-entities"))
-                                .addAction(MoveMigratorAction.of("multiverse-configuration.idonotwanttodonate", "misc.show-donation-message"))
-                                .addAction(BooleanMigratorAction.of("misc.show-donation-message"))
-                                .addAction(InvertBoolMigratorAction.of("misc.show-donation-message"))
                                 .addAction(SetMigratorAction.of("command.show-legacy-aliases", true))
                                 .build())
                         .addVersionMigrator(VersionMigrator.builder(5.1)
@@ -762,20 +759,6 @@ public final class CoreConfig {
      */
     public boolean getSilentStart() {
         return configHandle.get(configNodes.silentStart);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public Try<Void> setShowDonateMessage(boolean showDonateMessage) {
-        return configHandle.set(configNodes.showDonationMessage, showDonateMessage);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public boolean isShowingDonateMessage() {
-        return configHandle.get(configNodes.showDonationMessage);
     }
 
     /**
